@@ -108,6 +108,8 @@ def test_run_writes_bronze_with_lineage_and_advances_watermark(tmp_path: Path) -
     )
     assert (result.pages, result.rows, result.watermark) == (2, 3, "2025-01-09")
     assert load_watermark(state) == "2025-01-09"
+    assert result.batch_id == f"{DATASET}:full"
+    assert result.batch_dir == tmp_path / "bronze" / DATASET / "since=full"
     first = read_rows(result.files[0])
     assert first[0]["_source"] == DATASET
     assert first[0]["_ingested_at"] == FIXED_NOW.isoformat()

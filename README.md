@@ -30,6 +30,12 @@ flowchart LR
 - [ ] **Fase 4** — Orquestación con Airflow en Docker (reintentos y backfills)
 - [ ] **Fase 5** — Análisis (HHI, directa vs licitación, valores atípicos), dashboard, CI de dbt
 
+## Ejecutarlo en Databricks (Free Edition)
+
+1. **Workspace → Create → Git folder**, pega la URL de este repositorio.
+2. Abre `notebooks/01_bronze_ingest.py`, elige cómputo *Serverless* y ejecuta las celdas.
+3. El resultado queda en la tabla `workspace.secop_bronze.contratos_raw`.
+
 ## Decisiones de diseño
 
 Cada decisión importante queda documentada en [`docs/adr`](docs/adr).

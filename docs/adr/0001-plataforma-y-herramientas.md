@@ -13,11 +13,12 @@ incremental, arquitectura medallón, modelado dimensional, orquestación, calida
 - **Orquestación:** Airflow en Docker (o Lakeflow Jobs si la API de Databricks no es accesible).
 - **CI:** GitHub Actions (ruff, mypy, pytest y luego dbt test).
 
-## Por qué la extracción corre fuera de Databricks
-La Free Edition restringe la salida a internet a una lista de dominios de confianza, así que no
-se puede asumir que `datos.gov.co` sea alcanzable desde un notebook. Separar "extraer" de
-"transformar" lo evita y es un patrón común: la extracción deja archivos crudos en un Volume
-y Databricks los lee desde ahí.
+## Dónde corre la extracción
+La Free Edition restringe la salida a internet a una lista de dominios de confianza. Se verificó
+(28-dic-2026) con una llamada desde un notebook serverless: `datos.gov.co` **sí** es alcanzable
+(HTTP 200). Por eso la extracción corre dentro de Databricks, reutilizando el paquete Python del
+repositorio (Git folder), y deja los archivos crudos en un Volume (zona *landing*) antes de
+cargarlos a Delta. Conservar el landing permite reprocesar sin volver a llamar a la API.
 
 ## Alternativa descartada
 DuckDB + `dbt-duckdb` en local: más simple, pero no demuestra Delta Lake ni Spark SQL,

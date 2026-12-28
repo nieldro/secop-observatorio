@@ -22,6 +22,8 @@ class RunResult:
     rows: int
     watermark: str | None
     files: tuple[Path, ...]
+    batch_id: str
+    batch_dir: Path
 
 
 def validate_since(value: str) -> str:
@@ -86,4 +88,11 @@ def run_ingestion(
 
     if max_seen is not None and max_seen != effective_since:
         save_watermark(state_path, max_seen)
-    return RunResult(pages=len(files), rows=rows, watermark=max_seen, files=tuple(files))
+    return RunResult(
+        pages=len(files),
+        rows=rows,
+        watermark=max_seen,
+        files=tuple(files),
+        batch_id=batch_id,
+        batch_dir=batch_dir,
+    )
