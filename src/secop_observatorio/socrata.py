@@ -31,6 +31,8 @@ class SocrataClient:
         dataset_id: str,
         *,
         app_token: str | None = None,
+        api_key_id: str | None = None,
+        api_key_secret: str | None = None,
         base_url: str = BASE_URL,
         page_size: int = 50_000,
         timeout: float = 120.0,
@@ -43,6 +45,16 @@ class SocrataClient:
         self.timeout = timeout
         self._url = f"{base_url}/{dataset_id}.json"
         self._session = session or requests.Session()
+        # Credenciales: par API Key (autenticación básica) y/o App Token. Ambos son opcionales,
+        # pero sin ninguno la API limita el ritmo con 429 casi de inmediato.
+        key_id = api_key_id if api_key_id is not None else os.environ.get("SOCRATA_API_KEY_ID")
+        key_secret = (
+            api_key_secret
+            if api_key_secret is not None
+            else os.environ.get("SOCRATA_API_KEY_SECRET")
+        )
+        if key_id and key_secret:
+            self._session.auth = (key_id, key_secret)
         token = app_token if app_token is not None else os.environ.get("SOCRATA_APP_TOKEN")
         if token:
             self._session.headers["X-App-Token"] = token

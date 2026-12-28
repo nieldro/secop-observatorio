@@ -40,7 +40,7 @@ Requisitos: Python 3.11+ y [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
-cp .env.example .env        # y completa SOCRATA_APP_TOKEN (gratuito)
+cp .env.example .env        # y completa las credenciales gratuitas de datos.gov.co
 uv run --env-file .env secop-ingest --since 2025-01-01 --max-pages 1   # prueba rápida
 uv run pytest
 ```

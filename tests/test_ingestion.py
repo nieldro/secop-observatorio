@@ -48,6 +48,19 @@ def test_paginates_until_short_page() -> None:
 
 
 @responses.activate
+def test_sends_basic_auth_when_api_key_is_given() -> None:
+    responses.add(responses.GET, URL, json=[])
+    client = SocrataClient(DATASET, api_key_id="id", api_key_secret="secreto", wait=wait_none())
+    list(
+        client.iter_pages(
+            watermark_column="ultima_actualizacion", id_column="id_contrato", since=None
+        )
+    )
+    # "aWQ6c2VjcmV0bw==" es base64("id:secreto")
+    assert responses.calls[0].request.headers["Authorization"] == "Basic aWQ6c2VjcmV0bw=="
+
+
+@responses.activate
 def test_retries_on_429_then_succeeds() -> None:
     responses.add(responses.GET, URL, status=429)
     responses.add(responses.GET, URL, json=[row("A", "2025-01-01")])
