@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+*.egg-info/
+
+# Secretos y configuración local
+.env
+*.token
+
+# Datos y estado local (nunca al repositorio)
+data/
+state/
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
