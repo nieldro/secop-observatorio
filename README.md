@@ -25,7 +25,8 @@ flowchart LR
 ## Plan
 
 - [x] **Fase 1** — Extractor incremental con reintentos, paginación estable e idempotencia
-- [ ] **Fase 2** — Bronze → Silver en Delta: `MERGE INTO`, cuarentena, SCD tipo 2 de proveedores
+- [x] **Fase 2a** — Bronze en Delta (Databricks), idempotente, con dos flujos de ingesta
+- [ ] **Fase 2b** — Silver: tipos, `MERGE INTO`, cuarentena, SCD tipo 2 de proveedores
 - [ ] **Fase 3** — Gold con dbt: modelo estrella, pruebas y documentación
 - [ ] **Fase 4** — Orquestación con Airflow en Docker (reintentos y backfills)
 - [ ] **Fase 5** — Análisis (HHI, directa vs licitación, valores atípicos), dashboard, CI de dbt

@@ -17,5 +17,6 @@ Una marca de agua sobre `fecha_de_firma` perdería esas modificaciones.
 - Hay filas repetidas entre corridas. Es intencional: la capa silver las deduplica con
   `MERGE INTO` por `id_contrato`, tomando la versión con mayor `ultima_actualizacion`.
 - Una corrida interrumpida o truncada con `--max-pages` no pierde datos.
-- Riesgo conocido: registros sin `ultima_actualizacion` quedan fuera del filtro. Se medirá su
-  proporción con una carga completa inicial y se documentará aquí.
+- Riesgo conocido: registros sin `ultima_actualizacion` quedan fuera del filtro. Se midió:
+  son el 34,7 % del dataset. Se resuelve con un segundo flujo en el
+  [ADR 0003](0003-dos-flujos-de-ingesta.md).

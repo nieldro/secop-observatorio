@@ -78,19 +78,17 @@ class SocrataClient:
             raise ValueError(f"Respuesta inesperada de Socrata: {type(data).__name__}")
         return data
 
-    def iter_pages(
-        self, *, watermark_column: str, id_column: str, since: str | None
-    ) -> Iterator[list[dict[str, Any]]]:
-        """Entrega páginas de filas con ``watermark_column >= since``, en orden estable."""
+    def iter_pages(self, *, where: str | None, order_by: str) -> Iterator[list[dict[str, Any]]]:
+        """Entrega páginas de filas que cumplen ``where``, en el orden estable ``order_by``."""
         offset = 0
         while True:
             params: dict[str, Any] = {
-                "$order": f"{watermark_column} ASC, {id_column} ASC",
+                "$order": order_by,
                 "$limit": self.page_size,
                 "$offset": offset,
             }
-            if since is not None:
-                params["$where"] = f"{watermark_column} >= '{since}'"
+            if where:
+                params["$where"] = where
             page = self._retrying(self._request, params)
             if not page:
                 return
